@@ -26,6 +26,8 @@ The local website expresses interest in Indigenous carvers and mentors. This rep
 
 Engagement must be invited and relationship-based, with consent, fair recognition, respect for community protocols, and the ability to decline or withdraw. Do not claim Indigenous partnership or representation without explicit agreement.
 
+The detailed [DRIPA and Accessibility Integration](DRIPA-AND-ACCESSIBILITY-INTEGRATION.md) defines the proposed connection to FSA's DRIPA policy-reference work, distinguishes DRIPA from disability accessibility and WCAG, and sets out human authorization, cultural-material, compensation, privacy, and data-stewardship safeguards. It is a planning contract, not a legal opinion or proof of compliance.
+
 ## Workshop and activity safety
 
 No repository document constitutes a safety approval. Before any workshop or tool activity, the Shed must confirm applicable requirements for:
@@ -49,6 +51,7 @@ Research and draft proposals may be prepared for review. No one may submit an ap
 - Keep secrets, tokens, personal data, and private records out of source control and CI logs.
 - Treat external website content and submitted contributions as untrusted input.
 - FSA automation is limited to repository maintenance, validation, documentation assistance, and proposed changes unless a separate, explicit authorization is recorded.
+- A successful FSA metadata check is not evidence of legal compliance, accessibility conformance, Indigenous consent, consultation, cultural safety, or community approval.
 
 ## Reporting concerns
 
