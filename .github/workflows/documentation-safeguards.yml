@@ -1,0 +1,20 @@
+name: Documentation safeguards
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate-docs:
+    name: Validate documentation and safeguards
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Validate local links and required safeguards
+        run: python3 scripts/validate_project_docs.py
