@@ -18,8 +18,9 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
         with:
-          # PR merge refs can become stale after a base-branch update.
-          # Validate the proposed head directly; this job is read-only.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Use a branch ref: checkout's fetch step treats a raw commit SHA
+          # as a branch/tag pattern. Validate the PR head branch directly;
+          # this job is read-only and does not execute repository code.
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
       - name: Validate local links and required safeguards
         run: python3 scripts/validate_project_docs.py
