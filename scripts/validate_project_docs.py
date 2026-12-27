@@ -6,7 +6,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MARKDOWN_LINK = re.compile(r"!?[[^]]*](([^)]+))")
+MARKDOWN_LINK = re.compile(r"!?[\[][^\]]*[\]]\(([^)]+)\)")
 REQUIRED = {
     "docs/GOVERNANCE-AND-SAFEGUARDS.md": [
         "authorized members",
