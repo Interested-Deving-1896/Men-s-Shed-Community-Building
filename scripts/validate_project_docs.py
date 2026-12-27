@@ -6,7 +6,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MARKDOWN_LINK = re.compile(r"!??\[[^\]]*\]\(([^)]+)\)")
+MARKDOWN_LINK = re.compile(r"!?[[^]]*](([^)]+))")
 REQUIRED = {
     "docs/GOVERNANCE-AND-SAFEGUARDS.md": [
         "authorized members",
@@ -15,12 +15,12 @@ REQUIRED = {
         "human review",
     ],
     "docs/DRIPA-AND-ACCESSIBILITY-INTEGRATION.md": [
-        "metadata-only",
-        "not legal advice",
-        "does not establish consent",
+        "offline, source-attributed policy-reference catalogue",
+        "Do not use this repository or FSA output to make legal conclusions",
+        "or infer identity, Nation membership, consent",
         "disability accessibility",
         "cultural material",
-        "fair compensation",
+        "Fair compensation and recognition",
     ],
     "docs/ROADMAP.md": [
         "Exit condition",
@@ -28,8 +28,10 @@ REQUIRED = {
     ],
 }
 
+
 def fail(message: str) -> None:
     print(f"ERROR: {message}", file=sys.stderr)
+
 
 def main() -> int:
     errors = 0
@@ -50,11 +52,12 @@ def main() -> int:
     for path in markdown_files:
         content = path.read_text(encoding="utf-8")
         for target in MARKDOWN_LINK.findall(content):
-            target = target.strip().split("#", 1)[0].split(" ", 1)[0]
-            if not target or target.startswith(("http://", "https://", "mailto:", "tel:")):
-                continue
+            target = target.strip()
             if target.startswith("<") and target.endswith(">"):
                 target = target[1:-1]
+            target = target.split("#", 1)[0]
+            if not target or target.startswith(("http://", "https://", "mailto:", "tel:")):
+                continue
             candidate = (path.parent / target).resolve()
             if not candidate.exists():
                 fail(f"broken local Markdown link in {path.relative_to(ROOT)}: {target}")
@@ -65,6 +68,7 @@ def main() -> int:
         return 1
     print(f"Documentation validation passed ({len(markdown_files)} Markdown files).")
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
