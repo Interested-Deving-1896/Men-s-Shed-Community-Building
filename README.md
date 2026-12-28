@@ -35,6 +35,7 @@ The repository translates that starting point into practical, community-led work
 - [Source register](docs/SOURCE-REGISTER.md)
 - [Staged roadmap](docs/ROADMAP.md)
 - [Governance and safeguards](docs/GOVERNANCE-AND-SAFEGUARDS.md)
+- [DRIPA and Accessibility integration](docs/DRIPA-AND-ACCESSIBILITY-INTEGRATION.md)
 
 ## How to contribute
 

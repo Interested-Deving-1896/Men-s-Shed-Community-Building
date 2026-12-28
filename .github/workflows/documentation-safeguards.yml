@@ -1,0 +1,32 @@
+name: Documentation safeguards
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "fsa/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-docs:
+    name: Validate documentation and safeguards
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source with the repository object format
+        env:
+          SOURCE_REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # This repository uses SHA-256 Git objects. Initialize the local
+          # repository with the same object format before fetching.
+          git init --object-format=sha256
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          AUTH="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 --wrap=0)"
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch --no-tags --depth=1 origin "refs/heads/${SOURCE_REF}"
+          git checkout --detach FETCH_HEAD
+      - name: Validate local links and required safeguards
+        run: python3 scripts/validate_project_docs.py
