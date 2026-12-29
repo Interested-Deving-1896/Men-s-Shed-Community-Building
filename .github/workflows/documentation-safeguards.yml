@@ -28,5 +28,7 @@ jobs:
           AUTH="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 --wrap=0)"
           git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch --no-tags --depth=1 origin "refs/heads/${SOURCE_REF}"
           git checkout --detach FETCH_HEAD
+      - name: Run documentation validator unit tests
+        run: python3 -m unittest discover -s scripts/tests -v
       - name: Validate local links and required safeguards
         run: python3 scripts/validate_project_docs.py
