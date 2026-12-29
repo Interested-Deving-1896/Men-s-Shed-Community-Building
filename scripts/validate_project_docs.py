@@ -4,9 +4,12 @@
 from pathlib import Path
 import re
 import sys
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-MARKDOWN_LINK = re.compile(r"!?[\[][^\]]*[\]]\(([^)]+)\)")
+MARKDOWN_LINK = re.compile(r"!?(?:\[[^\]]*\])\((<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\)")
+INLINE_CODE = re.compile(r"(?<!`)\`+[^\n]*?\`+(?!`)")
+
 REQUIRED = {
     "docs/GOVERNANCE-AND-SAFEGUARDS.md": [
         "authorized members",
@@ -33,6 +36,43 @@ def fail(message: str) -> None:
     print(f"ERROR: {message}", file=sys.stderr)
 
 
+def markdown_without_code(content: str) -> str:
+    """Remove fenced and inline code so examples are not treated as live links."""
+    output = []
+    fence_char = None
+    fence_length = 0
+
+    for line in content.splitlines():
+        stripped = line.lstrip()
+        fence = re.match(r"(`{3,}|~{3,})", stripped)
+        if fence:
+            marker = fence.group(1)
+            if fence_char is None:
+                fence_char = marker[0]
+                fence_length = len(marker)
+            elif marker[0] == fence_char and len(marker) >= fence_length:
+                fence_char = None
+                fence_length = 0
+            output.append("")
+            continue
+        if fence_char is None:
+            output.append(INLINE_CODE.sub("", line))
+        else:
+            output.append("")
+    return "\n".join(output)
+
+
+def local_link_target(raw_target: str) -> str | None:
+    """Return a local path, or None for external and fragment-only links."""
+    target = raw_target.strip()
+    if target.startswith("<") and target.endswith(">"):
+        target = target[1:-1]
+    parsed = urlsplit(target)
+    if parsed.scheme or parsed.netloc or not parsed.path:
+        return None
+    return parsed.path
+
+
 def main() -> int:
     errors = 0
     markdown_files = sorted(ROOT.rglob("*.md"))
@@ -50,13 +90,10 @@ def main() -> int:
                 errors += 1
 
     for path in markdown_files:
-        content = path.read_text(encoding="utf-8")
-        for target in MARKDOWN_LINK.findall(content):
-            target = target.strip()
-            if target.startswith("<") and target.endswith(">"):
-                target = target[1:-1]
-            target = target.split("#", 1)[0]
-            if not target or target.startswith(("http://", "https://", "mailto:", "tel:")):
+        content = markdown_without_code(path.read_text(encoding="utf-8"))
+        for raw_target in MARKDOWN_LINK.findall(content):
+            target = local_link_target(raw_target)
+            if target is None:
                 continue
             candidate = (path.parent / target).resolve()
             if not candidate.exists():
