@@ -17,6 +17,9 @@ class MarkdownLinkParsingTests(unittest.TestCase):
     def test_angle_bracket_path_is_supported(self):
         self.assertEqual(VALIDATOR.local_link_target("<../guide with spaces.md>"), "../guide with spaces.md")
 
+    def test_percent_encoded_path_is_decoded(self):
+        self.assertEqual(VALIDATOR.local_link_target("guide%20with%20spaces.md"), "guide with spaces.md")
+
     def test_external_links_are_ignored(self):
         for target in ("https://example.org/page", "mailto:hello@example.org", "//example.org/page"):
             with self.subTest(target=target):
@@ -27,6 +30,11 @@ class MarkdownLinkParsingTests(unittest.TestCase):
 
     def test_query_and_fragment_are_removed_from_local_path(self):
         self.assertEqual(VALIDATOR.local_link_target("guide.md?view=full#section"), "guide.md")
+
+    def test_resolved_link_must_remain_inside_repository(self):
+        root = Path("/repo").resolve()
+        self.assertTrue(VALIDATOR.is_within_root(root / "docs" / "guide.md", root))
+        self.assertFalse(VALIDATOR.is_within_root(root.parent / "outside.md", root))
 
     def test_code_examples_are_not_scanned(self):
         source = """A [real link](real.md).
