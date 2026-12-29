@@ -4,7 +4,7 @@
 from pathlib import Path
 import re
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKDOWN_LINK = re.compile(r"!?(?:\[[^\]]*\])\((<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\)")
@@ -63,14 +63,23 @@ def markdown_without_code(content: str) -> str:
 
 
 def local_link_target(raw_target: str) -> str | None:
-    """Return a local path, or None for external and fragment-only links."""
+    """Return a decoded local path, or None for external and fragment-only links."""
     target = raw_target.strip()
     if target.startswith("<") and target.endswith(">"):
         target = target[1:-1]
     parsed = urlsplit(target)
     if parsed.scheme or parsed.netloc or not parsed.path:
         return None
-    return parsed.path
+    return unquote(parsed.path)
+
+
+def is_within_root(candidate: Path, root: Path = ROOT) -> bool:
+    """Return whether a resolved link target stays inside the repository."""
+    try:
+        candidate.resolve().relative_to(root.resolve())
+        return True
+    except ValueError:
+        return False
 
 
 def main() -> int:
@@ -96,7 +105,10 @@ def main() -> int:
             if target is None:
                 continue
             candidate = (path.parent / target).resolve()
-            if not candidate.exists():
+            if not is_within_root(candidate):
+                fail(f"local Markdown link escapes repository root in {path.relative_to(ROOT)}: {target}")
+                errors += 1
+            elif not candidate.exists():
                 fail(f"broken local Markdown link in {path.relative_to(ROOT)}: {target}")
                 errors += 1
 
