@@ -36,6 +36,23 @@ class MarkdownLinkParsingTests(unittest.TestCase):
         self.assertTrue(VALIDATOR.is_within_root(root / "docs" / "guide.md", root))
         self.assertFalse(VALIDATOR.is_within_root(root.parent / "outside.md", root))
 
+
+    def test_symlink_target_must_resolve_inside_repository(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "repo"
+            outside = Path(temporary) / "outside"
+            root.mkdir()
+            outside.mkdir()
+            (root / "inside.md").write_text("inside", encoding="utf-8")
+            (outside / "outside.md").write_text("outside", encoding="utf-8")
+            (root / "inside-link.md").symlink_to(root / "inside.md")
+            (root / "outside-link.md").symlink_to(outside / "outside.md")
+
+            self.assertTrue(VALIDATOR.is_within_root(root / "inside-link.md", root))
+            self.assertFalse(VALIDATOR.is_within_root(root / "outside-link.md", root))
+
     def test_code_examples_are_not_scanned(self):
         source = """A [real link](real.md).
 
