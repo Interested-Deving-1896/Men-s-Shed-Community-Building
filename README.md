@@ -16,7 +16,7 @@ The repository translates that starting point into practical, community-led work
 - **People and participation:** volunteer onboarding, skills-sharing, mentorship, member-led activities, and inclusive participation.
 - **Projects and making:** a safe, sustainable framework for woodworking and other projects chosen by participants.
 - **Partnerships:** respectful relationships with local organizations, Indigenous knowledge holders and mentors, service groups, funders, and other Men’s Sheds.
-- **Operations and sustainability:** governance options, policies, facilities, tools, insurance, funding, communications, and continuity planning.
+- **Operations and sustainability:** governance options, policies, partnerships, facilities, tools, activities, safety, funding, communications, and continuity planning.
 - **Digital foundations:** accessible information, transparent documentation, privacy-conscious collaboration, and maintainable open-source tooling.
 
 ## Guiding principles
@@ -36,6 +36,7 @@ The repository translates that starting point into practical, community-led work
 - [Staged roadmap](docs/ROADMAP.md)
 - [Governance and safeguards](docs/GOVERNANCE-AND-SAFEGUARDS.md)
 - [DRIPA and Accessibility integration](docs/DRIPA-AND-ACCESSIBILITY-INTEGRATION.md)
+- [Proposed review and merge controls](docs/REVIEW-AND-MERGE-CONTROLS.md)
 
 ## How to contribute
 
