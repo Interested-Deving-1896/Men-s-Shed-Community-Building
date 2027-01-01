@@ -74,3 +74,12 @@ The same review endpoint returned no submitted reviews for pull requests #4 and 
 The branch-protection endpoint could not be read through the available GitHub integration (HTTP 403, resource not accessible by integration). Therefore, this audit does not assert the current protection state of `main`. An authorized administrator should inspect the repository's current rules directly in GitHub before relying on or changing them.
 
 The FSA template-consumer entry for this repository remains explicitly `disabled: true`; no propagation or activation is authorized by this follow-up. This audit is a factual repository-maintenance record only. It does not adopt the proposed procedure, establish Shed policy, or authorize real-world activity.
+
+
+## 8. Follow-up audit — PR #7 — 2027-01-01
+
+A read-only check after the prior follow-up found that pull request #7, which added the preceding audit section, was merged at 2027-01-01T22:50:12Z. GitHub's pull-request review endpoint returned no submitted reviews for #7, although its description explicitly required independent human approval before merge. The post-merge documentation workflow completed successfully, but that result is evidence only of the configured automated checks.
+
+This is a further instance of a pull request being merged without the independent review required by its own description. It does not constitute independent approval, adoption of this proposal, or authorization to change repository settings or undertake Shed activity. The review-control gap therefore remains unresolved.
+
+The current FSA consumer configuration was re-read from its main branch and continues to mark this repository `disabled: true`. No FSA propagation or activation was performed. This audit records repository evidence only; it does not establish Shed policy or authorize real-world activity.
