@@ -64,3 +64,13 @@ This document remains a proposal until:
 4. the Shed's authorized members separately decide any matter that concerns the Shed itself.
 
 No setting is changed by this proposal. No FSA registration, mirror propagation, workflow activation, external communication, or operational action is authorized by it.
+
+## 7. Follow-up audit — 2027-01-01
+
+A subsequent read-only check found that pull request #6, which introduced this proposal, was merged at 2027-01-01T01:24:01Z. GitHub's pull-request review endpoint returned no submitted reviews for #6, and the pull request description itself required independent human approval before merge. This is an additional recorded instance of the review-control gap; the merge must not be interpreted as independent approval or adoption of this proposal.
+
+The same review endpoint returned no submitted reviews for pull requests #4 and #5, which were also merged despite their stated review requirements. Passing the documentation workflow demonstrates only that the configured automated checks passed; it does not remedy the absence of independent human review.
+
+The branch-protection endpoint could not be read through the available GitHub integration (HTTP 403, resource not accessible by integration). Therefore, this audit does not assert the current protection state of `main`. An authorized administrator should inspect the repository's current rules directly in GitHub before relying on or changing them.
+
+The FSA template-consumer entry for this repository remains explicitly `disabled: true`; no propagation or activation is authorized by this follow-up. This audit is a factual repository-maintenance record only. It does not adopt the proposed procedure, establish Shed policy, or authorize real-world activity.
